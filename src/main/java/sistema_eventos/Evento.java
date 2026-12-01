@@ -23,7 +23,7 @@ public class Evento {
 	private String data;
 	
 	@ManyToOne
-	@JoinColumn(name = "local_id")
+	@JoinColumn(name = "local_id", nullable = false)
 	private Local local;
 	
 	@ManyToMany(mappedBy = "eventos")
