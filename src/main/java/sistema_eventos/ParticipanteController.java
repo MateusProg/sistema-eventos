@@ -13,29 +13,37 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/participantes")
+@Tag(name = "Participante", description = "Gerenciamento de participantes")
 public class ParticipanteController {
 	
 	@Autowired
 	private ParticipanteRepository participanteRepository;
 	
 	@GetMapping
+	@Operation(summary = "Pegar Participantes", description = "Retorna uma lista de participantes cadastrados no sistema")
 	public List<Participante> listarParticipantes(){
 		return participanteRepository.findAll();
 	}
 	
 	@PostMapping
+	@Operation(summary = "Salvar Participante", description = "Persiste um participante no banco de dados")
 	public Participante criarParticipante(@RequestBody Participante participante) {
 		return participanteRepository.save(participante);
 	}
 	
 	@DeleteMapping("/{id}")
+	@Operation(summary = "Deletar Participante", description = "Deleta um participante persistido no banco de dados a partir do ID")
 	public void deletarParticipante(@PathVariable Long id) {
 		participanteRepository.deleteById(id);
 	}
 	
 	@PutMapping("/{id}")
+	@Operation(summary = "Atualizar Participante", description = "Atualiza um participante persistido no banco de dados a partir do ID")
 	public Participante atualizarParticipante(@PathVariable Long id, @RequestBody Participante novoParticipante) {
 		Optional<Participante> optionalParticipante = participanteRepository.findById(id);
 		if (optionalParticipante.isPresent()) {
