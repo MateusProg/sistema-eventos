@@ -25,9 +25,23 @@ Acesse http://localhost:8080/swagger-ui/index.html para manipular os dados;
 # Estratégia de versionamento e organização das branches
 Develop --> cria-se tudo aqui e é jogado para o GitHUB // Os devidos testes são feitos // Caso tudo OK --> Merge na Main
 
-# Descrição do pipeline de CI/CD
+# Descrição da pipeline de CI/CD
+- Roda no PUSH e PULL REQUEST nas branches MAIN e DEVELOP
+- Obtém o código fonte
+- Prepara ambiente de instalação das dependências
+- Compila e valida a aplicação
+- Executa testes automatizados
+- Gera artefato de software (Imagem Docker)
 
 # Informações sobre os testes automatizados
+- Testes na classe Eventos:
+  - Cria e Configura instância de evento corretamente
+  - Inicia com lista de participantes vazia
+- Testes na classe Local:
+  - Cria e Configura instância de local corretamente
+  - Inicia com atributos nulos por padrão
+  - Permite atualização dos dados
+  - Associa Local ao Evento corretamente
 
 # Rodando Artefato no Docker
 
@@ -44,7 +58,7 @@ NOTA: Troque as credenciais baseadas no seu banco local
 # Rodando do Docker HUB
 Repositório: https://hub.docker.com/r/mateusprog/sistema-eventos
 
-docker run -d -p 8080:8080 -e SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/sistema_eventos -e SPRING_DATASOURCE_USERNAME=root -e SPRING_DATASOURCE_PASSWORD=ceub123456 --name app-eventos mateusprog/sistema-eventos:1.0
+docker run -d -p 8080:8080 -e SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/sistema_eventos -e SPRING_DATASOURCE_USERNAME=root -e SPRING_DATASOURCE_PASSWORD=ceub123456 --name app-eventos mateusprog/sistema-eventos:v1.1
 
 NOTA: Troque as credenciais baseadas no seu banco local 
 
